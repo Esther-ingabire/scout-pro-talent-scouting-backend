@@ -63,6 +63,9 @@ public class SportController {
         if(message.equals("Sport deleted successfully")){
             return new ResponseEntity<>(message, HttpStatus.OK);
         }
+        if(message.equals("That sport is given to a scout, it cannot be deleted")){
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
         return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
     }
 }

@@ -60,6 +60,9 @@ public class ZoneController {
         if (message.equals("Zone deleted successfully")) {
             return new ResponseEntity<>(message, HttpStatus.OK);
         }
+        if(message.equals("That zone has a scout, move the scout first")){
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
         return new ResponseEntity<>(message,HttpStatus.NOT_FOUND);
     }
 
