@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: 6341bb33-6c20-41a6-8b38-b4a216b6bbfd
+
+localResources:
+  collections:
+    - ../scout-pro-talent-scouting-midterm.postman_collection.json

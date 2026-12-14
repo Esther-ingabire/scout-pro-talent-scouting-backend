@@ -34,5 +34,7 @@ public interface TrialRepository extends JpaRepository<Trial, UUID> {
 
     long countByStatus(TrialStatus status);
     long countByTrialDate(LocalDate trialDate);
+    boolean existsByAthleteId(UUID athleteId);
+    boolean existsByScoutId(UUID scoutId);
 
 }
