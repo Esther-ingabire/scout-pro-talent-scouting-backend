@@ -96,6 +96,9 @@ public class ScoutController {
         if (message.equals("Scout deleted successfully")){
             return new ResponseEntity<>(message, HttpStatus.OK);
         }
+        if(message.equals("That scout has trials, delete them first")){
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
         return new  ResponseEntity<>(message, HttpStatus.NOT_FOUND);
     }
 }
