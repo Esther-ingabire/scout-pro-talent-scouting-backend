@@ -29,7 +29,7 @@ public class SkillScoreService {
         }
 
         if (trial.getStatus() != TrialStatus.ASSESSED){
-            return "Skill scores are only ASSESSED trial";
+            return "Skill scores are only for ASSESSED trials";
         }
         skillScore.setTrial(trial);
         skillScore.setScoredDate(LocalDate.now());
