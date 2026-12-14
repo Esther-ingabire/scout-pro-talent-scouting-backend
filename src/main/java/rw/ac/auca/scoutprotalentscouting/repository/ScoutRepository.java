@@ -18,4 +18,6 @@ public interface ScoutRepository extends JpaRepository<Scout, UUID> {
     List<Scout> findBySportName(@Param("name") String name);
 
     boolean existsByZone(Zone zone);
+
+    boolean existsBySports_Id(UUID sportId);
 }

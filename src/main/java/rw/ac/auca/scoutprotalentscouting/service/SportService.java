@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import rw.ac.auca.scoutprotalentscouting.model.Sport;
 import rw.ac.auca.scoutprotalentscouting.repository.SportRepository;
+import rw.ac.auca.scoutprotalentscouting.repository.ScoutRepository;
 
 import java.util.List;
 import java.util.UUID;
@@ -14,6 +15,9 @@ public class SportService {
 
     @Autowired
     private SportRepository sportRepo;
+
+    @Autowired
+    private ScoutRepository scoutRepo;
 
     public String saveSport(Sport sport){
         sportRepo.save(sport);
@@ -38,8 +42,11 @@ public class SportService {
     }
 
     public String deleteSport(UUID id){
-        if (!sportRepo.existsById(id)){
+        if(!sportRepo.existsById(id)){
             return "The sport with that id does not exist";
+        }
+        if(scoutRepo.existsBySports_Id(id)){
+            return "That sport is given to a scout, it cannot be deleted";
         }
         sportRepo.deleteById(id);
         return "Sport deleted successfully";

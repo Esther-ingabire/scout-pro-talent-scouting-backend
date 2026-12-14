@@ -8,6 +8,7 @@ import rw.ac.auca.scoutprotalentscouting.model.Zone;
 import rw.ac.auca.scoutprotalentscouting.repository.ScoutRepository;
 import rw.ac.auca.scoutprotalentscouting.repository.SportRepository;
 import rw.ac.auca.scoutprotalentscouting.repository.ZoneRepository;
+import rw.ac.auca.scoutprotalentscouting.repository.TrialRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +25,11 @@ public class ScoutService {
 
     @Autowired
     private SportRepository sportRepo;
+
+    @Autowired
+    private TrialRepository trialRepo;
+
+
 
     public String saveScout(Scout scout) {
         if (scout.getZone() != null && scout.getZone().getId() != null) {
@@ -70,7 +76,7 @@ public class ScoutService {
             }
             existing.setZone(zone);
         }
-        if (scout.getSports() != null) {
+        if (scout.getSports() != null && !scout.getSports().isEmpty()) {
             List<Sport> loaded = new ArrayList<>();
             for (Sport sport : scout.getSports()) {
                 Sport found = sportRepo.findById(sport.getId()).orElse(null);
@@ -86,11 +92,14 @@ public class ScoutService {
     }
 
     public String deleteScout(UUID id) {
-        if(!scoutRepo.existsById(id)){
-            return "The scout with that id does not exist";
-        }
-        scoutRepo.deleteById(id);
-        return "Scout deleted successfully";
+       if(!scoutRepo.existsById(id)){
+        return "The scout with that id does not exist";
+       }
+       if(trialRepo.existsByScoutId(id)){
+        return "That scout has trials, delete them first";
+       }
+       scoutRepo.deleteById(id);
+       return "Scout deleted successfully";
     }
 
     public List<Scout> findBySportName(String name){

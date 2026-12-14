@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import rw.ac.auca.scoutprotalentscouting.model.Zone;
 import rw.ac.auca.scoutprotalentscouting.repository.ZoneRepository;
+import rw.ac.auca.scoutprotalentscouting.repository.ScoutRepository;
 
 import java.util.List;
 import java.util.UUID;
@@ -13,6 +14,9 @@ public class ZoneService {
 
     @Autowired
     private ZoneRepository zoneRepo;
+
+    @Autowired
+    private ScoutRepository scoutRepo;
 
     public String saveZone(Zone zone){
         zoneRepo.save(zone);
@@ -40,15 +44,16 @@ public class ZoneService {
     }
 
     public String deleteZone(UUID id){
-        if(!zoneRepo.existsById(id)){
+        Zone zone = zoneRepo.findById(id).orElse(null);
+        if(zone == null){
             return "The zone with that id does not exist";
+
+        }
+        if(scoutRepo.existsByZone(zone)){
+            return "That zone has a scout, move the scout first";
         }
         zoneRepo.deleteById(id);
         return "Zone deleted successfully";
-    }
-
-    public List<Zone> findFreeZones(){
-        return zoneRepo.findFreeZones();
     }
 
 }

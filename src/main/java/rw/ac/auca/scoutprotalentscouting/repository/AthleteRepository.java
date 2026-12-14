@@ -17,4 +17,6 @@ public interface AthleteRepository extends JpaRepository<Athlete, UUID> {
 
     @Query("SELECT DISTINCT t.athlete FROM Trial t WHERE t.scout.id =:scoutId")
     List<Athlete> findOfScout(@Param("scoutId") UUID scoutId);
+
+    boolean existsByAthleteCode(String athleteCode);
 }

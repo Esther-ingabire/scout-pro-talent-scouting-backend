@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import rw.ac.auca.scoutprotalentscouting.model.Athlete;
 import rw.ac.auca.scoutprotalentscouting.repository.AthleteRepository;
+import rw.ac.auca.scoutprotalentscouting.repository.TrialRepository;
 
 import java.util.List;
 import java.util.UUID;
@@ -15,7 +16,13 @@ public class AthleteService {
     @Autowired
     private AthleteRepository athleteRepo;
 
+    @Autowired
+    private TrialRepository trialRepo;
+
     public String saveAthlete(Athlete athlete) {
+        if(athleteRepo.existsByAthleteCode(athlete.getAthleteCode())){
+            return "An athlete with that code already exists";
+        }
         athleteRepo.save(athlete);
         return "Athlete saved successfully";
     }
@@ -44,8 +51,12 @@ public class AthleteService {
     }
 
     public String deleteAthlete(UUID id) {
-        if (!athleteRepo.existsById(id)) {
+        if(!athleteRepo.existsById(id)){
             return "The athlete with that id does not exist";
+        }
+        if(trialRepo.existsByAthleteId(id)){
+            return "That athlete has trials, delete them first";
+
         }
         athleteRepo.deleteById(id);
         return "Athlete deleted successfully";
