@@ -61,6 +61,9 @@ public class AthleteController {
         if(message.equals("Athlete updated successfully")){
             return new ResponseEntity<>(message, HttpStatus.OK);
         }
+        if(message.equals("An athlete with that code already exists")){
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
 
         return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
     }

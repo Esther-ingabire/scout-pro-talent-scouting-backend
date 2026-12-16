@@ -40,6 +40,11 @@ public class AthleteService {
         if (existing == null) {
             return "The athlete with that id does not exist";
         }
+        if(athleteRepo.existsByAthleteCode(athlete.getAthleteCode()) && !athlete.getAthleteCode()
+        .equals(existing
+    .getAthleteCode())){
+        return "An athlete with that coed already exists";
+    }
         existing.setFirstName(athlete.getFirstName());
         existing.setLastName(athlete.getLastName());
         existing.setAthleteCode(athlete.getAthleteCode());
