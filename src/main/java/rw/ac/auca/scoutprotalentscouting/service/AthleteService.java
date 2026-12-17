@@ -1,14 +1,15 @@
 package rw.ac.auca.scoutprotalentscouting.service;
 
 
+import java.util.List;
+import java.util.UUID;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import rw.ac.auca.scoutprotalentscouting.model.Athlete;
 import rw.ac.auca.scoutprotalentscouting.repository.AthleteRepository;
 import rw.ac.auca.scoutprotalentscouting.repository.TrialRepository;
-
-import java.util.List;
-import java.util.UUID;
 
 @Service
 public class AthleteService {
@@ -43,7 +44,7 @@ public class AthleteService {
         if(athleteRepo.existsByAthleteCode(athlete.getAthleteCode()) && !athlete.getAthleteCode()
         .equals(existing
     .getAthleteCode())){
-        return "An athlete with that coed already exists";
+        return "An athlete with that code already exists";
     }
         existing.setFirstName(athlete.getFirstName());
         existing.setLastName(athlete.getLastName());
