@@ -1,10 +1,15 @@
 package rw.ac.auca.scoutprotalentscouting.service;
 
-import jakarta.transaction.Transactional;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.UUID;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import jakarta.transaction.Transactional;
 import rw.ac.auca.scoutprotalentscouting.model.Athlete;
 import rw.ac.auca.scoutprotalentscouting.model.Scout;
 import rw.ac.auca.scoutprotalentscouting.model.Trial;
@@ -13,10 +18,6 @@ import rw.ac.auca.scoutprotalentscouting.repository.AthleteRepository;
 import rw.ac.auca.scoutprotalentscouting.repository.ScoutRepository;
 import rw.ac.auca.scoutprotalentscouting.repository.SkillScoreRepository;
 import rw.ac.auca.scoutprotalentscouting.repository.TrialRepository;
-
-import java.time.LocalDate;
-import java.util.List;
-import java.util.UUID;
 
 @Service
 public class TrialService {
@@ -144,7 +145,7 @@ public class TrialService {
     public String cancelDay(UUID scoutId, LocalDate date){
         int count = trialRepo.withdrawByScoutAndDate(scoutId, date, TrialStatus.WITHDRAWN, TrialStatus.ASSESSED);
 
-        return count + "trials cancelled";
+        return count + " trials cancelled";
     }
 
     public Page<Trial> findPage(Pageable pageable){
