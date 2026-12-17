@@ -1,13 +1,14 @@
 package rw.ac.auca.scoutprotalentscouting.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import rw.ac.auca.scoutprotalentscouting.model.Zone;
-import rw.ac.auca.scoutprotalentscouting.repository.ZoneRepository;
-import rw.ac.auca.scoutprotalentscouting.repository.ScoutRepository;
-
 import java.util.List;
 import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import rw.ac.auca.scoutprotalentscouting.model.Zone;
+import rw.ac.auca.scoutprotalentscouting.repository.ScoutRepository;
+import rw.ac.auca.scoutprotalentscouting.repository.ZoneRepository;
 
 @Service
 public class ZoneService {
@@ -19,6 +20,9 @@ public class ZoneService {
     private ScoutRepository scoutRepo;
 
     public String saveZone(Zone zone){
+        if(zoneRepo.existsByZoneNumber(zone.getZoneNumber())){
+            return "A zone with that number already exists";
+        }
         zoneRepo.save(zone);
         return "Zone saved successfully";
     }
@@ -35,8 +39,11 @@ public class ZoneService {
         Zone existing = zoneRepo.findById(id).orElse(null);
         if(existing == null){
             return "The zone with that id does not exist";
-
         }
+        if(existing.getZoneNumber() != newData.getZoneNumber() && zoneRepo
+    .existsByZoneNumber(newData .getZoneNumber())){
+        return "A zone with that number already exists";
+    }
         existing.setZoneNumber(newData.getZoneNumber());
         existing.setName(newData.getName());
         zoneRepo.save(existing);

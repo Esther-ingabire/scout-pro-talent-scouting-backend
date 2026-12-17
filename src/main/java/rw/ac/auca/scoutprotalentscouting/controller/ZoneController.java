@@ -1,14 +1,22 @@
 package rw.ac.auca.scoutprotalentscouting.controller;
 
 
+import java.util.UUID;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import rw.ac.auca.scoutprotalentscouting.model.Zone;
 import rw.ac.auca.scoutprotalentscouting.service.ZoneService;
-
-import java.util.UUID;
 
 @RestController
 @RequestMapping(value = "/api/zones")
@@ -50,6 +58,9 @@ public class ZoneController {
         String message = zoneServ.updateZone(id, zone);
         if(message.equals("Zone updated successfully")){
             return new ResponseEntity<>(message, HttpStatus.OK);
+        }
+        if(message.equals("A zone with that number already exists")){
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
         }
         return new ResponseEntity<>(message,HttpStatus.NOT_FOUND);
     }
